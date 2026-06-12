@@ -98,6 +98,11 @@ export default function App() {
   const [newParishPastor, setNewParishPastor] = useState('');
   const [newParishAbout, setNewParishAbout] = useState('');
   const [newParishSuccessMessage, setNewParishSuccessMessage] = useState('');
+  const [newParishPatronSaint, setNewParishPatronSaint] = useState('');
+  const [newParishWhatsapp, setNewParishWhatsapp] = useState('');
+  const [newParishSiteUrl, setNewParishSiteUrl] = useState('');
+  const [newParishBishop, setNewParishBishop] = useState('');
+  const [newParishConfessionTimes, setNewParishConfessionTimes] = useState('');
 
   // 3. Ad Spot Form
   const [newAdTitle, setNewAdTitle] = useState('');
@@ -121,6 +126,8 @@ export default function App() {
   const [editEventDate, setEditEventDate] = useState('');
   const [editEventTime, setEditEventTime] = useState('');
   const [editEventDesc, setEditEventDesc] = useState('');
+  const [newsErrorMsg, setNewsErrorMsg] = useState('');
+  const [eventErrorMsg, setEventErrorMsg] = useState('');
 
   // Initial Boot Data Loading
   useEffect(() => {
@@ -228,6 +235,8 @@ export default function App() {
     const isApproved = (currentRole === 'admin' || currentRole === 'editor_nacional');
 
     try {
+      setNewsErrorMsg('');
+      setNewsSuccessMsg('');
       const payload = {
         title: newNewsTitle,
         subtitle: newNewsSubtitle,
@@ -255,10 +264,15 @@ export default function App() {
         setNewNewsParishId('');
         setNewsSuccessMsg(isApproved ? "Notícia publicada instantaneamente!" : "Rascunho enviado para aprovação dos Editores!");
         fetchNews();
-        setTimeout(() => setNewsSuccessMsg(''), 4000);
+        setTimeout(() => setNewsSuccessMsg(''), 6000);
+      } else {
+        const errData = await res.json();
+        setNewsErrorMsg(errData.error || "Erro ao processar publicação.");
+        setTimeout(() => setNewsErrorMsg(''), 8000);
       }
     } catch (err) {
       console.error(err);
+      setNewsErrorMsg("Falha crítica ao tentar comunicar com o gateway de notícias.");
     }
   };
 
@@ -305,6 +319,11 @@ export default function App() {
         email: newParishEmail,
         pastor: newParishPastor,
         about: newParishAbout,
+        patronSaint: newParishPatronSaint,
+        whatsapp: newParishWhatsapp,
+        siteUrl: newParishSiteUrl,
+        bishop: newParishBishop,
+        confessionTimes: newParishConfessionTimes.split(',').map(c => c.trim()).filter(c => c !== ''),
         subscriptionTier: 'free',
         subscriptionActive: false
       };
@@ -323,6 +342,11 @@ export default function App() {
         setNewParishEmail('');
         setNewParishPastor('');
         setNewParishAbout('');
+        setNewParishPatronSaint('');
+        setNewParishWhatsapp('');
+        setNewParishSiteUrl('');
+        setNewParishBishop('');
+        setNewParishConfessionTimes('');
         setNewParishSuccessMessage("Templo / Regional adicionado com sucesso ao diretório!");
         fetchParishes();
         setTimeout(() => setNewParishSuccessMessage(''), 4000);
@@ -380,6 +404,7 @@ export default function App() {
     if (!selectedParish || !editEventTitle.trim()) return;
 
     try {
+      setEventErrorMsg('');
       const res = await fetch(`/api/parishes/${selectedParish.id}/events`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -402,9 +427,14 @@ export default function App() {
         const currentRefreshed = list.find(p => p.id === selectedParish.id);
         if (currentRefreshed) setSelectedParish(currentRefreshed);
         fetchParishes();
+      } else {
+        const errData = await res.json();
+        setEventErrorMsg(errData.error || "Erro ao adicionar evento.");
+        setTimeout(() => setEventErrorMsg(''), 8000);
       }
     } catch (err) {
       console.error(err);
+      setEventErrorMsg("Erro ao salvar o evento.");
     }
   };
 
@@ -861,6 +891,13 @@ export default function App() {
                 </div>
               )}
 
+              {newsErrorMsg && (
+                <div className="bg-red-50 border border-red-300 text-red-800 p-3 rounded-lg text-sm mb-4 font-medium flex items-start gap-2">
+                  <span className="shrink-0 mt-0.5">⚠️</span>
+                  <span>{newsErrorMsg}</span>
+                </div>
+              )}
+
               <form onSubmit={handleCreateNews} className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1">
@@ -941,7 +978,8 @@ export default function App() {
                 <div className="flex justify-end pt-2">
                   <button
                     type="submit"
-                    className="px-6 py-2.5 bg-red-800 hover:bg-slate-900 text-stone-105 rounded-xl font-bold text-xs transition-all cursor-pointer shadow-sm"
+                    style={{ color: '#ffffff' }}
+                    className="px-6 py-2.5 bg-red-800 hover:bg-slate-900 text-white rounded-xl font-bold text-xs transition-all cursor-pointer shadow-sm"
                   >
                     {currentRole === 'admin' || currentRole === 'editor_nacional' 
                       ? 'Publicar Notícia Noturna Nacional Impreterivelmente' 
@@ -1163,6 +1201,91 @@ export default function App() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
                   </div>
 
+                  {/* Informações Estruturadas do Diretório */}
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <div className="bg-stone-50 p-2.5 rounded-lg border border-stone-205">
+                      <span className="text-[9px] uppercase font-bold text-stone-400 block">Tipo de Templo</span>
+                      <span className="font-bold text-stone-800 capitalize">{selectedParish.type}</span>
+                    </div>
+
+                    {selectedParish.patronSaint && (
+                      <div className="bg-stone-50 p-2.5 rounded-lg border border-stone-205">
+                        <span className="text-[9px] uppercase font-bold text-stone-400 block">Santo Padroeiro</span>
+                        <span className="font-bold text-stone-800">{selectedParish.patronSaint}</span>
+                      </div>
+                    )}
+
+                    {selectedParish.bishop && (
+                      <div className="bg-stone-50 p-2.5 rounded-lg border border-stone-205 col-span-2">
+                        <span className="text-[9px] uppercase font-bold text-stone-400 block">Bispo Diocesano</span>
+                        <span className="font-bold text-stone-800">{selectedParish.bishop}</span>
+                      </div>
+                    )}
+
+                    <div className="bg-stone-50 p-2.5 rounded-lg border border-stone-205 col-span-2 space-y-1">
+                      <span className="text-[9px] uppercase font-bold text-stone-400 block">Contatos de Secretaria</span>
+                      <div className="flex flex-wrap gap-2 pt-0.5">
+                        {selectedParish.whatsapp && (
+                          <a 
+                            href={`https://wa.me/${selectedParish.whatsapp.replace(/\D/g, '')}`} 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            className="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.8 rounded font-semibold text-[10px] inline-flex items-center gap-1 hover:bg-emerald-100 transition-all cursor-pointer"
+                          >
+                            <span>WhatsApp: </span>
+                            <strong>{selectedParish.whatsapp}</strong>
+                          </a>
+                        )}
+
+                        {selectedParish.siteUrl && (
+                          <a 
+                            href={selectedParish.siteUrl.startsWith('http') ? selectedParish.siteUrl : `https://${selectedParish.siteUrl}`} 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            className="bg-red-50 text-red-800 border border-red-200 px-2 py-0.8 rounded font-semibold text-[10px] inline-flex items-center gap-1 hover:bg-red-100 transition-all cursor-pointer"
+                          >
+                            <span>Site Oficial ↗</span>
+                          </a>
+                        )}
+                      </div>
+
+                      {selectedParish.socialNetworks && (
+                        <div className="flex gap-2 pt-1 border-t border-stone-200/50 mt-1">
+                          {selectedParish.socialNetworks.facebook && (
+                            <a 
+                              href={selectedParish.socialNetworks.facebook} 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              className="text-stone-500 hover:text-slate-900 font-bold text-[10px]"
+                            >
+                              Facebook 
+                            </a>
+                          )}
+                          {selectedParish.socialNetworks.instagram && (
+                            <a 
+                              href={selectedParish.socialNetworks.instagram} 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              className="text-stone-500 hover:text-slate-900 font-bold text-[10px]"
+                            >
+                              Instagram
+                            </a>
+                          )}
+                          {selectedParish.socialNetworks.youtube && (
+                            <a 
+                              href={selectedParish.socialNetworks.youtube} 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              className="text-stone-500 hover:text-slate-900 font-bold text-[10px]"
+                            >
+                              YouTube
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
                   {/* Parish premium features block */}
                   {selectedParish.subscriptionTier === 'premium' ? (
                     <div className="bg-amber-500/5 border border-amber-300/40 rounded-xl p-4 space-y-2">
@@ -1252,6 +1375,22 @@ export default function App() {
                     )}
                   </div>
 
+                  {/* Confession Times */}
+                  {selectedParish.confessionTimes && selectedParish.confessionTimes.length > 0 && (
+                    <div className="space-y-3">
+                      <h4 className="text-xs uppercase tracking-wider font-bold text-stone-600 border-b border-stone-100 pb-1 flex items-center gap-1">
+                        🔒 Atendimentos de Confissão Sacramental
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedParish.confessionTimes.map((time, idx) => (
+                          <span key={idx} className="bg-red-50 text-red-800 border border-red-200 text-xs font-medium px-2.5 py-1 rounded-md leading-none">
+                            {time}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   {/* Calendar of Events / Festivals */}
                   <div className="space-y-3">
                     <h4 className="text-xs uppercase tracking-wider font-bold text-stone-600 border-b border-stone-100 pb-1 flex items-center gap-1">
@@ -1279,6 +1418,13 @@ export default function App() {
                       (currentRole === 'editor_diocesano' && selectedParish.dioceseId === 'd1')) && (
                       <div className="bg-stone-50 p-3.5 rounded-xl border border-stone-200 mt-3 space-y-2">
                         <span className="text-[10px] font-bold text-stone-600 uppercase block">Anunciar Nova Festividade / Encontro</span>
+                        
+                        {eventErrorMsg && (
+                          <div className="text-[11px] font-medium text-red-700 bg-red-50 border border-red-200 p-2 rounded leading-snug">
+                            ⚠️ {eventErrorMsg}
+                          </div>
+                        )}
+
                         <div className="grid grid-cols-2 gap-2">
                           <input 
                             type="text" 
@@ -1458,7 +1604,66 @@ export default function App() {
                         className="w-full text-xs p-2.5 bg-white border border-stone-300 rounded-md focus:border-indigo-900 outline-none"
                       />
                     </div>
+                    {newParishType === 'diocese' ? (
+                      <div className="md:col-span-4 space-y-1">
+                        <label className="text-xs font-bold text-stone-600 block">Bispo Responsável</label>
+                        <input 
+                          type="text" 
+                          placeholder="Ex: Cardeal Dom Odilo Scherer" 
+                          value={newParishBishop}
+                          onChange={e => setNewParishBishop(e.target.value)}
+                          className="w-full text-xs p-2.5 bg-white border border-stone-300 rounded-md focus:border-indigo-900 outline-none"
+                        />
+                      </div>
+                    ) : (
+                      <div className="md:col-span-4 space-y-1">
+                        <label className="text-xs font-bold text-stone-600 block">Padroeiro do Templo</label>
+                        <input 
+                          type="text" 
+                          placeholder="Ex: São Judas Tadeu" 
+                          value={newParishPatronSaint}
+                          onChange={e => setNewParishPatronSaint(e.target.value)}
+                          className="w-full text-xs p-2.5 bg-white border border-stone-300 rounded-md focus:border-indigo-900 outline-none"
+                        />
+                      </div>
+                    )}
+                    <div className="md:col-span-4 space-y-1">
+                      <label className="text-xs font-bold text-stone-600 block">WhatsApp da Secretaria</label>
+                      <input 
+                        type="text" 
+                        placeholder="Ex: (11) 98765-4321" 
+                        value={newParishWhatsapp}
+                        onChange={e => setNewParishWhatsapp(e.target.value)}
+                        className="w-full text-xs p-2.5 bg-white border border-stone-300 rounded-md focus:border-indigo-900 outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <div className="md:col-span-4 space-y-1">
+                      <label className="text-xs font-bold text-stone-600 block">Site Oficial da Paróquia</label>
+                      <input 
+                        type="text" 
+                        placeholder="Ex: https://consolacao.org.br" 
+                        value={newParishSiteUrl}
+                        onChange={e => setNewParishSiteUrl(e.target.value)}
+                        className="w-full text-xs p-2.5 bg-white border border-stone-300 rounded-md focus:border-indigo-900 outline-none"
+                      />
+                    </div>
                     <div className="md:col-span-8 space-y-1">
+                      <label className="text-xs font-bold text-stone-600 block">Horários de Confessário (Separados por vírgula)</label>
+                      <input 
+                        type="text" 
+                        placeholder="Ex: Terça: 09:00 - 12:00, Quinta: 14:00 - 17:00" 
+                        value={newParishConfessionTimes}
+                        onChange={e => setNewParishConfessionTimes(e.target.value)}
+                        className="w-full text-xs p-2.5 bg-white border border-stone-300 rounded-md focus:border-indigo-900 outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <div className="md:col-span-12 space-y-1">
                       <label className="text-xs font-bold text-stone-600 block">Sobre / Histórico do local (Exibido se Premium)</label>
                       <input 
                         type="text" 

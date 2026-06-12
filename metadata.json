@@ -1,5 +1,5 @@
 {
-  "name": "Plataforma Nacional Católica",
+  "name": "CAR Conectada",
   "description": "Portal nacional de notícias, liturgia diária, diretório de dioceses e paróquias com geolocalização simulada, controle de acessos multi-role e área de assinaturas (Asaas).",
   "requestFramePermissions": ["geolocation"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

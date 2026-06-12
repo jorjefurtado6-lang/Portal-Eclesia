@@ -70,12 +70,12 @@ export default function Header({
             </div>
             <div>
               <h1 className="text-xl font-serif font-bold text-stone-900 tracking-tight flex items-center gap-2">
-                Portal Ecclesia
+                CAR Conectada
                 <span className="text-xs font-sans px-2 py-0.5 bg-amber-500/10 text-amber-800 font-semibold rounded-full border border-amber-500/20">
                   Plataforma Nacional
                 </span>
               </h1>
-              <p className="text-xs text-stone-500 font-sans font-medium">A maior rede católica de informação e diretórios</p>
+              <p className="text-xs text-stone-500 font-sans font-medium">Portal nacional de notícias e diretório da Igreja Católica</p>
             </div>
           </div>
 

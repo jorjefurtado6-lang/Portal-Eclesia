@@ -26,6 +26,7 @@ export interface Parish {
   lat: number;
   lng: number;
   massTimes: string[];
+  confessionTimes?: string[]; // Horários de Confissão as requested
   events: {
     id: string;
     title: string;
@@ -36,8 +37,18 @@ export interface Parish {
   subscriptionActive: boolean;
   subscriptionTier: 'free' | 'premium';
   premiumBannerUrl?: string;
+  photoGallery?: string[]; // Galeria de fotos as requested
   about?: string;
-  pastor?: string; // Padre responsável
+  pastor?: string; // Padre responsável (or Bispo if diocese)
+  bishop?: string; // Name of the Bishop (bispo) as requested for dioceses
+  patronSaint?: string; // Patron saint (padroeiro) as requested for parishes
+  whatsapp?: string; // WhatsApp as requested
+  siteUrl?: string; // Site as requested
+  socialNetworks?: {
+    facebook?: string;
+    instagram?: string;
+    youtube?: string;
+  }; // Redes sociais as requested
 }
 
 export interface NewsArticle {

@@ -49,6 +49,7 @@ let parishesList: Parish[] = [
     lat: -23.5505,
     lng: -46.6333,
     massTimes: ["Dom: 09:00, 11:00, 17:00", "Sáb: 16:00"],
+    confessionTimes: ["Ter à Sex: 09:00 - 12:00, 14:00 - 17:00"],
     events: [
       { id: "e1", title: "Encontro Diocesano de Jovens", date: "2026-06-21", time: "14:00", description: "Encontro anual de espiritualidade e formação para os jovens da diocese." },
       { id: "e2", title: "Festa de São Pedro e São Paulo", date: "2026-06-29", time: "18:00", description: "Celebração solene com a presença do Cardeal Arcebispo." }
@@ -57,7 +58,14 @@ let parishesList: Parish[] = [
     subscriptionTier: "premium",
     premiumBannerUrl: "https://images.unsplash.com/photo-1548625361-155deee223d0?auto=format&fit=crop&q=80&w=1200",
     about: "A Arquidiocese de São Paulo é uma circunscrição eclesiástica da Igreja Católica no Brasil, erigida em 1745. É uma das maiores arquidioceses do país.",
-    pastor: "Cardeal Dom Odilo Pedro Scherer"
+    pastor: "Cardeal Dom Odilo Pedro Scherer",
+    bishop: "Cardeal Dom Odilo Pedro Scherer",
+    siteUrl: "https://www.arquisp.org.br",
+    socialNetworks: {
+      facebook: "https://facebook.com/arquidiocesesp",
+      instagram: "https://instagram.com/arquidiocesesp",
+      youtube: "https://youtube.com/arquidiocesesp"
+    }
   },
   {
     id: "d2",
@@ -71,6 +79,7 @@ let parishesList: Parish[] = [
     lat: -22.9068,
     lng: -43.1729,
     massTimes: ["Dom: 08:00, 10:00, 18:00", "Ter à Sex: 17:00"],
+    confessionTimes: ["Seg à Sex: 10:00 - 12:00, 15:00 - 18:00"],
     events: [
       { id: "e3", title: "Caminhada da Família", date: "2026-07-05", time: "08:00", description: "Caminhada pacífica em prol das famílias católicas e caridade." }
     ],
@@ -78,7 +87,13 @@ let parishesList: Parish[] = [
     subscriptionTier: "premium",
     premiumBannerUrl: "https://images.unsplash.com/photo-1544085311-11a028465b03?auto=format&fit=crop&q=80&w=1200",
     about: "A Arquidiocese de São Sebastião do Rio de Janeiro compreende o território do município do Rio de Janeiro. Fundada em 1575.",
-    pastor: "Cardeal Dom Orani João Tempesta"
+    pastor: "Cardeal Dom Orani João Tempesta",
+    bishop: "Cardeal Dom Orani João Tempesta",
+    siteUrl: "https://www.arquidiocese.org.br",
+    socialNetworks: {
+      facebook: "https://facebook.com/arqrio",
+      instagram: "https://instagram.com/arqrio"
+    }
   },
   {
     id: "p1",
@@ -95,6 +110,7 @@ let parishesList: Parish[] = [
     lat: -23.5489,
     lng: -46.6483,
     massTimes: ["Dom: 08:30, 10:00, 12:00, 18:00", "Ter à Sex: 07:30, 12:00", "Sáb: 17:00"],
+    confessionTimes: ["Ter: 09:00 - 11:30", "Sexta: 14:00 - 17:00"],
     events: [
       { id: "e4", title: "Bazar de Inverno da Paróquia", date: "2026-06-18", time: "09:00", description: "Venda de roupas de frio, doces e pastelaria em prol das obras assistenciais." },
       { id: "e5", title: "Curso de Preparação para o Matrimônio", date: "2026-06-27", time: "08:30", description: "Formação integral para noivos." }
@@ -103,7 +119,14 @@ let parishesList: Parish[] = [
     subscriptionTier: "premium",
     premiumBannerUrl: "https://images.unsplash.com/photo-1515516969-d4008cc6241a?auto=format&fit=crop&q=80&w=1200",
     about: "A Paróquia da Consolação é um marco histórico e espiritual no coração de São Paulo, conhecida por suas marcantes pinturas sacras e ações sociais.",
-    pastor: "Padre José Carlos de Freitas"
+    pastor: "Padre José Carlos de Freitas",
+    patronSaint: "Nossa Senhora da Consolação",
+    whatsapp: "(11) 98765-4321",
+    siteUrl: "https://consolacao.org.br",
+    socialNetworks: {
+      facebook: "https://facebook.com/consolacaosp",
+      instagram: "https://instagram.com/consolacaosp"
+    }
   },
   {
     id: "p2",
@@ -120,6 +143,7 @@ let parishesList: Parish[] = [
     lat: -22.9112,
     lng: -43.1805,
     massTimes: ["Dom: 09:00, 11:00, 17:30", "Seg à Sex: 11:00"],
+    confessionTimes: ["Quarta: 14:00 - 16:00", "Sábado: 09:00 - 11:00"],
     events: [
       { id: "e6", title: "Concerto de Órgão de Tubos", date: "2026-06-25", time: "19:30", description: "Apresentação instrumental de música sacra clássica aberta ao público." }
     ],
@@ -127,7 +151,14 @@ let parishesList: Parish[] = [
     subscriptionTier: "premium",
     premiumBannerUrl: "https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&q=80&w=1200",
     about: "Famosa por sua arquitetura moderna em formato cônico e vitrais imensos que sobem até o teto em forma de cruz.",
-    pastor: "Monsenhor Joel Portella Amado"
+    pastor: "Monsenhor Joel Portella Amado",
+    patronSaint: "São Sebastião",
+    whatsapp: "(21) 99888-7766",
+    siteUrl: "https://catedral.rio",
+    socialNetworks: {
+      facebook: "https://facebook.com/catedralrio",
+      instagram: "https://instagram.com/catedralrio"
+    }
   },
   {
     id: "p3",
@@ -144,11 +175,18 @@ let parishesList: Parish[] = [
     lat: -23.5244,
     lng: -46.5492,
     massTimes: ["Dom: 07:00, 09:00, 11:00, 18:00"],
+    confessionTimes: ["Quinta: 15:00 - 17:00"],
     events: [],
     subscriptionActive: false,
     subscriptionTier: "free",
     about: "Antiga igreja dedicada a Nossa Senhora da Penha, coroada como Basílica Menor em virtude de sua importância histórica no leste paulistano.",
-    pastor: "Padre Edmilson da Silva"
+    pastor: "Padre Edmilson da Silva",
+    patronSaint: "Nossa Senhora da Penha",
+    whatsapp: "(11) 97777-6655",
+    siteUrl: "https://basilicadapenha.org.br",
+    socialNetworks: {
+      instagram: "https://instagram.com/basilicadapenha"
+    }
   },
   {
     id: "com1",
@@ -165,11 +203,14 @@ let parishesList: Parish[] = [
     lat: -23.5435,
     lng: -46.6499,
     massTimes: ["Dom: 16:30", "Qua: 19:30"],
+    confessionTimes: ["Quarta: 18:30 - 19:15"],
     events: [],
     subscriptionActive: false,
     subscriptionTier: "free",
     about: "Pequena comunidade vinculada à Paróquia da Consolação, dedicada ao Santo das causas impossíveis.",
-    pastor: "Padre José Carlos de Freitas"
+    pastor: "Padre José Carlos de Freitas",
+    patronSaint: "São Judas Tadeu",
+    whatsapp: "(11) 3256-5356"
   }
 ];
 
@@ -479,7 +520,8 @@ app.get('/api/parishes', (req, res) => {
       p.name.toLowerCase().includes(q) ||
       p.city.toLowerCase().includes(q) ||
       p.state.toLowerCase().includes(q) ||
-      p.address.toLowerCase().includes(q)
+      p.address.toLowerCase().includes(q) ||
+      (p.patronSaint && p.patronSaint.toLowerCase().includes(q))
     );
   }
 
@@ -543,7 +585,13 @@ app.post('/api/parishes', (req, res) => {
     subscriptionTier: data.subscriptionTier || 'free',
     premiumBannerUrl: data.premiumBannerUrl || undefined,
     about: data.about || "",
-    pastor: data.pastor || ""
+    pastor: data.pastor || "",
+    patronSaint: data.patronSaint || "",
+    whatsapp: data.whatsapp || "",
+    siteUrl: data.siteUrl || "",
+    bishop: data.bishop || "",
+    socialNetworks: data.socialNetworks || undefined,
+    confessionTimes: data.confessionTimes || []
   };
 
   parishesList.push(newParish);
@@ -622,6 +670,14 @@ app.post('/api/parishes/:id/events', (req, res) => {
   const parish = parishesList.find(p => p.id === id);
 
   if (!parish) return res.status(404).json({ error: "Parish not found" });
+
+  // Auto-blocking based on subscription status under the Asaas guidelines
+  if (parish.subscriptionTier !== 'premium' || !parish.subscriptionActive) {
+    return res.status(403).json({ 
+      error: "Publicação Bloqueada! Esta paróquia está com plano Gratuito ou com faturamento inadimplente no Asaas. Por favor, regularize a assinatura na página 'Moeda / Asaas Billing'." 
+    });
+  }
+
   const newEvt = {
     id: "evt_" + Date.now().toString(),
     title: title || "Evento Sem Título",
@@ -663,6 +719,16 @@ app.post('/api/news', (req, res) => {
   const data = req.body;
   if (!data.title || !data.content) {
     return res.status(400).json({ error: "Missing title or content" });
+  }
+
+  // Auto-blocking based on subscription status under the Asaas guidelines
+  if (data.parishId) {
+    const parish = parishesList.find(p => p.id === data.parishId);
+    if (parish && (parish.subscriptionTier !== 'premium' || !parish.subscriptionActive)) {
+      return res.status(403).json({ 
+        error: "Publicação Bloqueada! Esta paróquia está no Plano Gratuito ou sua assinatura Asaas está inadimplente. A publicação de canais de notícias locais é restrita a assinantes Premium ativos." 
+      });
+    }
   }
 
   const categoryImages: Record<string, string> = {
